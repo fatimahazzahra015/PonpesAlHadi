@@ -1,0 +1,229 @@
+@use 'sass:color';
+@use 'variables' as *;
+
+// Global Reset & Base Styles
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+// Selection highlight
+::selection {
+  background: #d4a34f;
+  color: #1a1a1a;
+}
+
+::-moz-selection {
+  background: #d4a34f;
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: $font-body;
+  color: $color-dark;
+  background-color: $color-white;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-display;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: color.adjust($color-primary, $lightness: -10%);
+  }
+}
+
+// Section Styles
+.section-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: $color-primary;
+  margin-bottom: 0.75rem;
+  position: relative;
+  padding-left: 2rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.25rem;
+    height: 2px;
+    background: $color-accent;
+  }
+}
+
+.section-heading {
+  font-size: 2.7rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  color: $color-dark;
+  font-family: $font-display;
+
+  @media (max-width: 768px) {
+    font-size: 1.75rem;
+  }
+}
+
+// ── Mobile Section Spacing ──
+@media (max-width: 768px) {
+  section[class*='section'] {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+// Section alternating backgrounds
+.section-light {
+  background-color: #f2f0e79d;
+}
+
+.section-gray {
+  background-color: $color-gray-50;
+}
+
+.section-primary-light {
+  background-color: $color-primary-light;
+}
+
+// Card base
+.card-custom {
+  border: none;
+  border-radius: $card-radius;
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  }
+}
+
+// Buttons
+.btn-primary-custom {
+  background-color: $color-primary;
+  color: $color-white;
+  border: none;
+  border-radius: 50px;
+  padding: 0.625rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:hover {
+    background-color: color.adjust($color-primary, $lightness: -8%);
+    color: $color-white;
+    transform: scale(1.02);
+  }
+}
+
+.btn-outline-custom {
+  background: transparent;
+  color: $color-white;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50px;
+  padding: 0.625rem 1.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: $color-white;
+    color: $color-white;
+    transform: scale(1.02);
+  }
+}
+
+// Accent line
+.accent-line {
+  width: 60px;
+  height: 3px;
+  background: $color-accent;
+  margin: 0.5rem 0 1.5rem;
+}
+
+// Decorative border
+.decorative-border {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: 80px;
+    height: 80px;
+    border: 2px solid $color-accent;
+    border-radius: 4px;
+    opacity: 0.3;
+    z-index: -1;
+  }
+}
+
+// Animation classes
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Stagger delays
+@for $i from 1 through 8 {
+  .stagger-#{$i} {
+    transition-delay: #{$i * 0.1}s;
+  }
+}
+
+// Arabic text
+.arabic-text {
+  font-family: system-ui, sans-serif;
+  direction: rtl;
+  font-size: 1.25rem;
+  line-height: 2;
+  color: $color-muted;
+}
+
+// Scrollbar
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: $color-gray-50;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $color-primary;
+  border-radius: 4px;
+}
